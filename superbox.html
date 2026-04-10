@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <canvas id="canvas" height="900" width="800"></canvas>
+  </body>
+</html>
+<script>
+  let canvas = document.getElementById("canvas");
+  let ctx = canvas.getContext("2d");
+  setInterval(boxMove, 16);
+  let x = [];
+  let y = [];
+  let directiony = [];
+  let directionx = [];
+  for (var i = 0; i < 1000; i = i + 1) {
+    x.push(math.random()*50+50);
+    directionx.push(i);
+    y.push(i);
+    directiony.push(i);
+  }
+  function boxMove() {
+    ctx.clearRect(0, 0, 800, 900);
+    for (let i = 0; i < 1000; i = i + 1) {
+      if (x[i] >= 600) {
+        directionx[i] = -directionx[i];
+      }
+      if (x[i] <= 0) {
+        directionx[i] = -directionx[i];
+      }
+      if (y[i] >= 600) {
+        directiony[i] = -directiony[i] ;
+      }
+      if (y[i] <= 0) {
+        directiony[i]  = -directiony[i] ;
+      }
+      x[i] = x[i] + directionx[i];
+      y[i] = y[i] + directiony[i] ;
+      ctx.fillRect(x[i], y[i], 40, 50);
+    }
+  }
+</script>
